@@ -27,6 +27,10 @@
         <a href="status.html" class="nav-link-5">
             <i class="fa-solid fa-signal"></i> <h2 class="h2-4">status</h2>
         </a>
+        <a href="settings.html" class="nav-link-5">
+        <i class="fa-solid fa-gear"></i>
+        <h2 class="h2-5">settings</h2>
+          </a>
     </aside>
    </div>
 
@@ -37,24 +41,26 @@
 
 </h1>
 <div class="top-page-options">
-    <div class="easy-mode">Easy</div>
-    <div class="medium-mode">Medium</div>
-    <div class="hard-mode">Hard</div>
+    <button class="easy-mode" data-difficulty="easy" aria-pressed="true">Easy</button>
+    <button class="medium-mode" data-difficulty="medium" aria-pressed="false">Medium</button>
+    <button class="hard-mode" data-difficulty="hard" aria-pressed="false">Hard</button>
 </div>
    </section>
 <div class="practice-text-box">
-    <h1 class="practice-text"><span class="color">Practice</span>makes perfect/keep typing and improve your speed day by day</h1>
+    <p class="practice-text" id="practice-text"><span class="color">Practice</span> makes perfect. Keep typing to improve your speed day by day.</p>
 
 </div>
 
 <div class="input-for-training">
-<input type="text" class="input-for-training" placeholder="Type the text here.......">
+<input type="text" class="input-for-training" id="training-input" placeholder="Type the text here…" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Type the practice passage">
 </div>
 <div class="progress bar">
-    <progress></progress>
+    <progress id="training-progress" max="100" value="0" aria-label="Training passage progress"></progress>
 </div>
+<p class="training-message" id="training-message" role="status" aria-live="polite">Choose a difficulty, then start typing.</p>
 <div class="restart button">
-    <button class="restart"><i class="fa-solid fa-power-off"></i> Restart</button>
+    <button class="restart" id="restart-training"><i class="fa-solid fa-power-off"></i> Restart</button>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

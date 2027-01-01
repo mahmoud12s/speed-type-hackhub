@@ -27,6 +27,10 @@
         <a href="status.html" class="nav-link-5" aria-current="page">
             <i class="fa-solid fa-signal"></i> <h2 class="h2-4">status</h2>
         </a>
+        <a href="settings.html" class="nav-link-6">
+            <i class="fa-solid fa-gear"></i>
+            <h2 class="h2-5">settings</h2>
+        </a>
     </aside>
    </div>
 
@@ -34,9 +38,9 @@
    <section class="up-section">
 
     <div class="stats-option">
-        <button class="option1">7d</button>
-        <button class="option2">30d</button>
-        <button class="option3">All</button>
+        <button class="option1" data-range="7" aria-pressed="true">7d</button>
+        <button class="option2" data-range="30" aria-pressed="false">30d</button>
+        <button class="option3" data-range="all" aria-pressed="false">All</button>
     </div>
     <div class="stats-main">
         <h1 class="sts"><i class="fa-solid fa-chart-simple" id="stats-icon"></i> Your Stats</h1>
@@ -47,20 +51,20 @@
 
    <section class="stats-boxes">
     <div class="wpm-box"><i class="fa-solid fa-trophy" id="big-icon-yellow"></i>
-    <p class="small-test-bold">Best WPM</p><strong>--</strong><span>words per minute</span>
+    <p class="small-test-bold">Best WPM</p><strong data-stat="best-wpm">0</strong><span>words per minute</span>
     </div>
 
     <div class="accuracy-box"><i class="fa-solid fa-check" id="check-icon-big-green"></i>
-    <p>Accuracy</p><strong>--</strong><span>average accuracy</span>
+    <p>Accuracy</p><strong data-stat="accuracy">0%</strong><span>average accuracy</span>
     </div>
 
     <div class="total-test-box">
         <i class="fa-solid fa-book" id="total-icon-big-blue"></i>
-        <p>Total tests</p><strong>0</strong><span>tests completed</span>
+        <p>Total tests</p><strong data-stat="total-tests">0</strong><span>tests completed</span>
     </div>
 
     <div class="total-time-box"><i class="fa-solid fa-clock" id="clock-icon-big-purpel"></i>
-    <p>Total time</p><strong>0 min</strong><span>time spent typing</span>
+    <p>Total time</p><strong data-stat="total-time">0 min</strong><span>time spent typing</span>
     </div>
    </section>
 
@@ -76,11 +80,11 @@
             <line x1="48" y1="120" x2="700" y2="120" class="graph-grid" />
             <line x1="48" y1="165" x2="700" y2="165" class="graph-grid" />
             <line x1="48" y1="210" x2="700" y2="210" class="graph-grid graph-baseline" />
-            <text x="8" y="34" class="graph-label">80</text>
-            <text x="8" y="79" class="graph-label">60</text>
-            <text x="8" y="124" class="graph-label">40</text>
-            <text x="8" y="169" class="graph-label">20</text>
-            <text x="22" y="214" class="graph-label">0</text>
+            <text x="8" y="34" class="graph-label graph-y-label">80</text>
+            <text x="8" y="79" class="graph-label graph-y-label">60</text>
+            <text x="8" y="124" class="graph-label graph-y-label">40</text>
+            <text x="8" y="169" class="graph-label graph-y-label">20</text>
+            <text x="22" y="214" class="graph-label graph-y-label">0</text>
             <text x="48" y="239" class="graph-label graph-day">Mon</text>
             <text x="156" y="239" class="graph-label graph-day">Tue</text>
             <text x="264" y="239" class="graph-label graph-day">Wed</text>
@@ -88,9 +92,12 @@
             <text x="480" y="239" class="graph-label graph-day">Fri</text>
             <text x="588" y="239" class="graph-label graph-day">Sat</text>
             <text x="700" y="239" text-anchor="end" class="graph-label graph-day">Sun</text>
+            <polyline class="graph-line" points="" />
+            <g class="graph-points"></g>
         </svg>
         <div class="graph-empty"><i class="fa-solid fa-chart-line"></i><span>Complete a speed test to see your progress here.</span></div>
     </div>
    </section>
+   <script src="script.js"></script>
 </body>
 </html>

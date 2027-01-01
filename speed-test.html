@@ -25,6 +25,10 @@
             <a href="status.html" class="nav-link-5">
                 <i class="fa-solid fa-signal"></i><h2 class="h2-5">status</h2>
             </a>
+            <a href="settings.html" class="nav-link-6">
+                <i class="fa-solid fa-gear"></i>
+                <h2 class="h2-5">settings</h2>
+            </a>
         </aside>
     </div>
     <section class="hero-speedtest">
@@ -33,21 +37,23 @@
         <p class="small-text">type the text as fast and accutately as you can</p></h1>
         </div>
 <div class="options">
-    <button class="option1"><i class="fa-regular fa-clock"></i> 15s</button>
-    <button class="option2"><i class="fa-regular fa-clock"></i> 30s</button>
-    <button class="option3"><i class="fa-regular fa-clock"></i>60s</button>
+    <button class="option1" data-seconds="15" aria-pressed="true"><i class="fa-regular fa-clock"></i> 15s</button>
+    <button class="option2" data-seconds="30" aria-pressed="false"><i class="fa-regular fa-clock"></i> 30s</button>
+    <button class="option3" data-seconds="60" aria-pressed="false"><i class="fa-regular fa-clock"></i> 60s</button>
 </div>
 <div class="text-box">
-    <h3 class="text"><span class="the">the</span>quick brown fox jumps over the lazy dog <br> typing fast is a skill that takes practice and patience.</h3>
+    <h3 class="text"><span class="the">the</span> quick brown fox jumps over the lazy dog<br> typing fast is a skill that takes practice and patience.</h3>
 
 </div>
-<div class="input"><input type="text" placeholder="start typing here......"></div>
+<div class="input"><textarea rows="2" aria-label="Type the passage here" placeholder="Start typing here…" spellcheck="false" autocapitalize="off"></textarea></div>
 
 <div class="stats">
-    <div class="wpm-vox"><h2><i class="fa-solid fa-bolt"></i>0 <br> WPM</h2></div>
-    <div class="accuracy-box"><i class="fa-brands fa-web-awesome"></i> 100% accuracy</div>
-    <div class="time-box"><i class="fa-solid fa-clock"></i> 0.15 <br>time left</div>
+    <div class="wpm-vox"><i class="fa-solid fa-bolt"></i><strong id="wpm-value">0</strong><span>WPM</span></div>
+    <div class="accuracy-box"><i class="fa-brands fa-web-awesome"></i><strong id="accuracy-value">100%</strong><span>accuracy</span></div>
+    <div class="time-box"><i class="fa-solid fa-clock"></i><strong id="time-value">15</strong><span>seconds left</span></div>
 </div>
+<p class="typing-message" id="typing-message" role="status" aria-live="polite">Choose a time and start typing.</p>
     </section>
+    <script src="script.js"></script>
 </body>
 </html>

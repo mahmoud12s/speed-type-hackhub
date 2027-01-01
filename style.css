@@ -140,6 +140,39 @@ body {
  color: greenyellow;
 }
 
+
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+    padding: 25px;
+    background: #100d2b;
+    border: 1px solid #392078;
+    border-radius: 18px;
+}
+
+.keys{
+    display: flex;
+    gap: 7px;
+}
+
+.key{
+width: 45px;
+height: 45px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #211a49;
+border: 1px solid #49358c;
+border-radius: 8px;
+color: white;
+font-size: 16px;
+font-weight: 600;
+
+}
+
+
 .main-mid > div:hover { border-color: rgba(198, 156, 255, .42); background: var(--panel-raised); }
 .main-mid h2 { margin: 0 0 10px; font: 600 20px 'Space Grotesk', sans-serif; }
 .main-mid p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
@@ -410,4 +443,48 @@ font-size: xx-large;
     .graph-empty { inset: 25px 34px 36px; font-size: 11px; }
     .graph-heading h2 { font-size: 17px; }
     .graph-heading p { max-width: 220px; font-size: 12px; }
+}
+
+/* Learn page */
+.learn-top, .section2-kyboard-box {
+    width: min(calc(100% - 270px), 820px);
+    margin-left: max(250px, calc((100vw - 590px) / 2));
+    margin-right: 30px;
+}
+.learn-top { padding-top: clamp(38px, 7vh, 68px); }
+.learn-top .larn { position: relative; padding: 0 0 25px; border-bottom: 1px solid var(--line); }
+.learn-top #learn-icon-big-purple { margin-right: 10px; color: var(--purple-bright); font-size: 30px; }
+.learn-top .bold { display: inline; margin: 0; color: var(--ink); font: 700 clamp(38px, 6vw, 52px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.045em; }
+.learn-top .small-text { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+.section2-kyboard-box { margin-top: 25px; margin-bottom: 60px; }
+.step-one { padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.step-one > i:first-child { display: inline-grid; width: 33px; height: 33px; place-items: center; margin-right: 9px; border-radius: 9px; background: rgba(168, 117, 255, .17); color: var(--purple-bright); font-size: 14px; }
+.step-one > h2 { display: inline; margin: 0; color: var(--ink); font: 600 20px 'Space Grotesk', sans-serif; }
+.step-one > .small-text- { margin: 13px 0 19px; color: var(--muted); font-size: 14px; }
+.main-kys { display: flex; justify-content: center; gap: 7px; margin: 0 auto 20px; }
+.main-kys > div { display: grid; width: clamp(30px, 5vw, 42px); height: 38px; place-items: center; border: 1px solid rgba(198, 156, 255, .48); border-radius: 7px; background: rgba(168, 117, 255, .19); color: var(--ink); font: 600 14px 'Space Grotesk', sans-serif; box-shadow: 0 3px 0 rgba(168, 117, 255, .18); }
+.main-kys .key1, .main-kys .key2, .main-kys .key3, .main-kys .key4 { border-color: rgba(168, 117, 255, .42); }
+.main-kys .key5, .main-kys .key6, .main-kys .key7, .main-kys .key8 { border-color: rgba(198, 156, 255, .65); background: rgba(198, 156, 255, .25); }
+.step-one .keyboard { width: 100%; gap: 8px; align-items: center; padding: clamp(12px, 3vw, 22px); border-color: var(--line); border-radius: 11px; background: #140e1e; }
+.step-one .keys { justify-content: center; gap: clamp(3px, .8vw, 7px); }
+.step-one .keys:nth-child(2) { padding-left: 18px; }
+.step-one .keys:nth-child(3) { padding-left: 36px; }
+.step-one .key { width: clamp(25px, 5vw, 39px); height: clamp(30px, 5vw, 40px); flex: 0 1 auto; border-color: rgba(220, 200, 255, .14); border-radius: 6px; background: var(--panel-raised); color: #eee7fa; font: 600 clamp(11px, 1.7vw, 14px) 'DM Sans', sans-serif; box-shadow: 0 3px 0 rgba(0, 0, 0, .22); transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+.step-one .key:hover { transform: translateY(-2px); border-color: var(--purple-bright); background: rgba(168, 117, 255, .22); }
+.step-one .keys:nth-child(2) .key:nth-child(2), .step-one .keys:nth-child(2) .key:nth-child(3), .step-one .keys:nth-child(2) .key:nth-child(4), .step-one .keys:nth-child(2) .key:nth-child(7), .step-one .keys:nth-child(2) .key:nth-child(8), .step-one .keys:nth-child(2) .key:nth-child(9) { border-color: rgba(198, 156, 255, .38); background: rgba(168, 117, 255, .16); }
+
+@media (max-width: 620px) {
+    .learn-top, .section2-kyboard-box { width: calc(100% - 32px); margin-left: 16px; margin-right: 16px; }
+    .learn-top { padding-top: 40px; }
+    .learn-top .larn { padding-bottom: 20px; }
+    .section2-kyboard-box { margin-top: 18px; margin-bottom: 90px; }
+    .step-one { padding: 18px 12px; }
+    .main-kys { gap: 4px; margin-bottom: 15px; }
+    .main-kys > div { width: clamp(28px, 9vw, 36px); height: 34px; }
+    .step-one .keyboard { padding: 12px 5px; gap: 7px; }
+    .step-one .keys { gap: clamp(2px, 1vw, 5px); }
+    .step-one .keys:nth-child(2) { padding-left: 10px; }
+    .step-one .keys:nth-child(3) { padding-left: 18px; }
+    .step-one .key { width: clamp(23px, 7vw, 31px); height: 32px; }
 }

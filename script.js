@@ -7,17 +7,45 @@
     const defaultSettings = { language: 'eng', theme: 'dark-mode' };
 
     const readSettings = () => {
-        try {
-            return { ...defaultSettings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') };
-        } catch {
-            return { ...defaultSettings };
-        }
+        let stored = {};
+        try { stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch { stored = {}; }
+        const params = new URLSearchParams(window.location.search);
+        const language = params.get('tr-lang');
+        const theme = params.get('tr-theme');
+        return {
+            ...defaultSettings,
+            ...(stored && typeof stored === 'object' ? stored : {}),
+            ...(['eng', 'ar', 'both'].includes(language) ? { language } : {}),
+            ...(['dark-mode', 'light-mode'].includes(theme) ? { theme } : {}),
+        };
     };
+
+    const withSettings = (target, settings = readSettings()) => {
+        const url = new URL(target, window.location.href);
+        url.searchParams.set('tr-lang', settings.language);
+        url.searchParams.set('tr-theme', settings.theme);
+        return url.href;
+    };
+
+    const syncNavigationSettings = (settings = readSettings()) => {
+        document.querySelectorAll('.side-bar a[href]').forEach((link) => {
+            link.href = withSettings(link.getAttribute('href'), settings);
+        });
+    };
+
+    const navigateTo = (target) => { window.location.href = withSettings(target); };
 
     const writeSettings = (next) => {
         const settings = { ...readSettings(), ...next };
         try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* Preferences stay active for this page. */ }
         applyTheme(settings.theme);
+        try {
+            const current = new URL(window.location.href);
+            current.searchParams.set('tr-lang', settings.language);
+            current.searchParams.set('tr-theme', settings.theme);
+            window.history.replaceState(null, '', current.href);
+        } catch { /* Navigation links still carry the settings. */ }
+        syncNavigationSettings(settings);
         return settings;
     };
 
@@ -87,7 +115,8 @@
             const stored = JSON.parse(localStorage.getItem(TRANSLATION_CACHE_KEY) || '{}');
             cache = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
         } catch { cache = {}; }
-        if (cache[text]) return cache[text];
+        const hasArabicText = (value) => typeof value === 'string' && /[\u0600-\u06FF]/.test(value);
+        if (hasArabicText(cache[text])) return cache[text];
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 6500);
         try {
@@ -98,7 +127,7 @@
             if (!response.ok) throw new Error('Translation service unavailable');
             const data = await response.json();
             const translated = data?.responseData?.translatedText?.trim();
-            if (!translated || data.responseStatus >= 400) throw new Error('No translation returned');
+            if (!hasArabicText(translated) || data.responseStatus >= 400) throw new Error('No Arabic translation returned');
             cache[text] = translated;
             try { localStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(cache)); } catch { /* Translation can still be used for this round. */ }
             return translated;
@@ -708,7 +737,7 @@
         });
         next.addEventListener('click', () => {
             if (!ready) return;
-            if (step === lessons.length - 1) window.location.href = 'train.html';
+            if (step === lessons.length - 1) navigateTo('train.html');
             else { step += 1; renderLesson(); }
         });
         renderLesson();
@@ -760,6 +789,9 @@
 
     }
 
+    const startSpeedTest = document.querySelector('.main-section .speed-test');
+    if (startSpeedTest) startSpeedTest.onclick = () => navigateTo('speed-test.html');
+    syncNavigationSettings();
     initSpeedTest();
     initTraining();
     initStats();

@@ -1,3 +1,5 @@
+const { basename } = require("path");
+
 (() => {
     'use strict';
 
@@ -207,7 +209,7 @@
             const fragment = document.createDocumentFragment();
             [...target].forEach((character, index) => {
                 const letter = document.createElement('span');
-                letter.textContent = character === ' ' ? '\u00a0' : character;
+                letter.textContent = character;
                 if (index < 3 && language !== 'ar') letter.classList.add('the');
                 if (index < typed.length) {
                     letter.classList.add(typed[index] === character ? 'typed-correct' : 'typed-error');

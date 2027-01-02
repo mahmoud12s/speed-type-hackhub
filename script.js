@@ -579,7 +579,6 @@
         previous.textContent = 'Previous';
         const navigation = document.createElement('div');
         navigation.className = 'lesson-navigation';
-        content.insertBefore(navigation, next);
         navigation.append(previous, next);
 
         const progress = document.createElement('progress');
@@ -595,6 +594,7 @@
         card.insertBefore(progress, card.querySelector('.main-kys'));
         progress.insertAdjacentElement('afterend', stepLabel);
         keyboard.insertAdjacentElement('afterend', activity);
+        activity.insertAdjacentElement('afterend', navigation);
 
         const lessons = [
             {
